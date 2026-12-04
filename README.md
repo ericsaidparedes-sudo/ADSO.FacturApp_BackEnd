@@ -2,7 +2,7 @@
 
 Backend (API REST) de **FacturApp para Postobón**: controla la **entrega de repuestos de refrigeración** a las **empresas contratistas** que reparan las neveras. La oficina registra una **remisión**, le agrega los repuestos, el sistema **descuenta el inventario** y calcula el total.
 
-Hecho con **Python + Flask + SQLAlchemy + PyMySQL (MySQL) + PyJWT**, siguiendo la estructura enseñada en clase: **rutas** (reciben y validan) + **modelos** (hablan con la base de datos).
+
 
 ## Cómo ejecutarlo
 
