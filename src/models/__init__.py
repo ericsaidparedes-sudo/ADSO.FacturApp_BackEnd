@@ -3,7 +3,7 @@ import os
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.engine import URL
-from sqlalchemy.orm import declarative_base, sessionmaker
+from sqlalchemy.orm import declarative_base, scoped_session, sessionmaker
 
 # Lee los datos de conexión del archivo .env (así la contraseña no queda en GitHub)
 load_dotenv()
@@ -20,11 +20,14 @@ url = URL.create(
 )
 
 # Motor de conexión (echo=True muestra en la consola el SQL que se ejecuta)
-engine = create_engine(url, echo=True)
+# pool_pre_ping: antes de usar una conexión comprueba que MySQL no la haya cerrado por inactividad
+# pool_recycle: renueva cada conexión después de 1 hora (MySQL cierra las inactivas a las 8 horas)
+engine = create_engine(url, echo=True, pool_pre_ping=True, pool_recycle=3600)
 
-# Sesión: mantiene la conexión viva para consultar y guardar datos
+# Sesión: una por cada hilo (petición), para que dos peticiones simultáneas
+# no compartan la misma conexión (eso causa "Packet sequence number wrong")
 Session = sessionmaker(bind=engine)
-session = Session()
+session = scoped_session(Session)
 
 # Clase base de la que heredan todos los modelos (cada modelo = una tabla)
 Base = declarative_base()

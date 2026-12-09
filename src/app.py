@@ -29,7 +29,7 @@ Base.metadata.create_all(engine)
 # y ningún cambio a medias de una petición fallida queda pendiente para la siguiente.
 @app.teardown_appcontext
 def close_session(exception=None):
-    session.close()
+    session.remove()
 
 
 # Health check: sirve para saber si la API está funcionando
